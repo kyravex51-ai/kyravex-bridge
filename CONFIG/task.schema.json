@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KYRAVEX Bridge Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "created_at", "created_by", "description", "priority", "status"],
+  "properties": {
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{6,80}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "created_by": { "type": "string", "enum": ["chatgpt", "user"] },
+    "description": { "type": "string", "minLength": 1, "maxLength": 12000 },
+    "priority": { "type": "string", "enum": ["low", "normal", "high", "urgent"] },
+    "status": { "type": "string", "enum": ["pending", "claimed", "needs_approval", "completed", "failed", "cancelled"] },
+    "approval_required": { "type": "boolean", "default": true },
+    "context_files": { "type": "array", "items": { "type": "string" }, "default": [] }
+  }
+}
